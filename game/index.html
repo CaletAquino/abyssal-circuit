@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07151c">
+  <title>Abyssal Circuit</title>
+  <link rel="stylesheet" href="circuit.css">
+  <script defer src="biomes.js"></script>
+  <script defer src="upgrades.js"></script>
+  <script defer src="dive.js"></script>
+  <script defer src="combat.js"></script>
+  <script defer src="reef.js"></script>
+  <script defer src="fauna-art.js"></script>
+  <script defer src="spectacle.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="cabinet.js"></script>
+</head>
+<body>
+  <main class="cabinet" aria-label="Abyssal Circuit arcade game">
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Abyssal Circuit home"><span class="brand-mark" aria-hidden="true">◈</span> ABYSSAL<span>CIRCUIT</span></a>
+      <div class="mast-actions">
+        <button class="utility" id="sound" type="button" aria-pressed="true"><span class="sound-glyph" aria-hidden="true">▂▅▃</span> <span id="sound-text">Sound on</span></button>
+        <button class="utility" id="pause" type="button" hidden aria-label="Pause game">Ⅱ &nbsp; Pause</button>
+      </div>
+    </header>
+
+    <section class="screen" id="screen" data-screen="title" aria-label="Dive arena">
+      <canvas id="arena" width="1200" height="660" aria-label="Animated underwater arena"></canvas>
+      <div id="hud" class="hud" hidden>
+        <div class="hud-hull"><span class="hud-label">Hull / lives</span><div id="lives" class="lives" aria-label="3 lives">◆ ◆ ◆</div><div id="hit-counter" class="hit-counter" aria-label="0 of 3 hits toward multiplier reset"><i></i><i></i><i></i><span>HITS TO RESET</span></div></div>
+        <div class="hud-score"><span class="hud-label">Score</span><output id="score">000000</output></div>
+        <div class="hud-wave"><span class="hud-label" id="wave-name">Kelp shallows</span><div>WAVE <b id="wave">01</b></div></div>
+      </div>
+      <div class="dive-status" id="dive-status" hidden>
+        <div class="charge"><div class="charge-label"><span>DISCHARGE</span> <b id="power-value">35%</b></div><div class="meter"><div id="power-fill"></div></div></div>
+        <div class="streak"><span>MULTIPLIER</span> <b id="multiplier">×1</b></div>
+        <div class="anchor-state" id="anchor-state"><i></i><span id="anchor-label">ANCHOR STOWED</span></div>
+      </div>
+      <div class="announcement" id="announcement" aria-live="polite" hidden><strong></strong><span></span></div>
+      <div class="portal-caption" id="portal-caption" hidden><span id="portal-status"></span><strong id="portal-name"></strong><small id="portal-depth"></small></div>
+      <div class="portal-shutter" aria-hidden="true"></div>
+
+      <div class="title overlay" id="title-screen">
+        <div class="title-content">
+          <p class="eyebrow"><i></i> HADAL SALVAGE DIVISION</p>
+          <h1>ABYSSAL<br><em>CIRCUIT</em></h1>
+          <p class="pitch">Lay a live wire across the deep.<br>Make the things hunting you cross it.</p>
+          <button class="action" id="start" type="button">Begin dive <span aria-hidden="true">↘</span></button>
+          <p class="record" id="title-record" hidden></p>
+        </div>
+        <aside class="specimen" aria-hidden="true"><span>HADAL ZONE</span><b>−6,004 m</b></aside>
+      </div>
+
+      <div class="veil overlay" id="pause-screen" hidden>
+        <div class="result-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="eyebrow">SALVAGE LINK HELD</p><h2 id="pause-title">Dive paused</h2>
+          <button type="button" class="action" id="resume">Resume dive <span aria-hidden="true">↘</span></button>
+          <button type="button" class="secondary" id="abort">Return to surface</button>
+        </div>
+      </div>
+
+      <div class="draft overlay" id="draft-screen" hidden>
+        <div class="draft-panel" role="dialog" aria-modal="true" aria-labelledby="draft-title">
+          <p class="eyebrow" id="draft-kicker">SALVAGE RECOVERED</p>
+          <h2 id="draft-title">Choose an upgrade</h2>
+          <div class="upgrade-grid" id="upgrade-grid"></div>
+          <p class="draft-shortcut"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or select a card</p>
+        </div>
+      </div>
+
+      <div class="veil overlay" id="end-screen" hidden>
+        <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="end-title">
+          <p class="eyebrow end-eyebrow" id="end-kicker">SIGNAL LOST</p><h2 id="end-title">Game over</h2>
+          <p class="cause" id="end-cause"></p>
+          <div class="final"><span class="hud-label">Final score</span><strong id="final-score">000000</strong></div>
+          <div class="stats"><div><span>Wave reached</span><b id="final-wave">01</b></div><div><span>Peak multiplier</span><b id="final-chain">×1</b></div><div><span>Best score</span><b id="final-best">000000</b></div></div>
+          <button type="button" class="action" id="retry">Dive again <span aria-hidden="true">↘</span></button>
+          <button type="button" class="secondary" id="home">Return to surface</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls" aria-label="Controls">
+      <div><b>STEER</b> <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> or mouse</span></div>
+      <div><b>ANCHOR</b> <span><kbd>SPACE</kbd> or left click</span></div>
+      <div><b>DISCHARGE</b> <span><kbd>SHIFT</kbd> or right click</span></div>
+      <div><b>PAUSE</b> <span><kbd>ESC</kbd></span></div>
+    </footer>
+  </main>
+</body>
+</html>
